@@ -58,9 +58,9 @@ tube of 10 gm Ointment,10,g
 vial of 3 ml Injection,3,ml
 bottle of 100 tablets,100,tablet
 bottle of 100 ml Oral Suspension,100,ml
-strip of 10 tablet xl,10,tablet
-strip of 20 tablets,20,tablet
 strip of 15 Tablet pr,15,tablet
+strip of 20 tablets,20,tablet
+strip of 10 tablet xl,10,tablet
 tube of 20 gm Gel,20,g
 bottle of 60 ml Solution,60,ml
 strip of 10 tablet mr,10,tablet
@@ -80,10 +80,10 @@ bottle of 10 ml Oral Suspension,10,ml
 tube of 5 gm Ointment,5,g
 bottle of 30 tablets,30,tablet
 bottle of 10 ml Suspension,10,ml
+strip of 15 tablet er,15,tablet
 bottle of 10 ml Nasal Drops,10,ml
 tube of 5 gm Cream,5,g
 bottle of 15 ml Suspension,15,ml
-strip of 15 tablet er,15,tablet
 ampoule of 5 ml Injection,5,ml
 vial of 30 ml Injection,30,ml
 vial of 4 ml Injection,4,ml
@@ -108,11 +108,11 @@ strip of 28 tablets,28,tablet
 bottle of 15 ml Lotion,15,ml
 strip of 5 capsules,5,capsule
 bottle of 30 ml Oral Solution,30,ml
-strip of 7 capsules,7,capsule
 bottle of 10 ml Syrup,10,ml
 bottle of 50 ml Syrup,50,ml
 bottle of 100 ml Shampoo,100,ml
 ampoule of 1 Injection,1,pack
+strip of 7 capsules,7,capsule
 packet of 1 Kit,1,pack
 bottle of 100 ml Mouth Wash,100,ml
 bottle of 5 ml Ear Drop,5,ml
@@ -129,13 +129,13 @@ bottle of 100 ml Solution,100,ml
 packet of 5 ml Ophthalmic Solution,5,ml
 packet of 120 MDI Inhaler,120,piece
 bottle of 30 capsules,30,capsule
-strip of 8 tablets,8,tablet
 packet of 15 ml Oral Drops,15,ml
 bottle of 60 ml Dry Syrup,60,ml
+strip of 8 tablets,8,tablet
 bottle of 10 ml Ear Drop,10,ml
 bottle of 60 ml Shampoo,60,ml
-strip of 10 capsule er,10,capsule
 strip of 15 capsule sr,15,capsule
+strip of 10 capsule er,10,capsule
 bottle of 500 ml Infusion,500,ml
 strip of 1 Capsule,1,capsule
 strip of 4 soft gelatin capsules,4,capsule
@@ -151,9 +151,9 @@ bottle of 50 ml Infusion,50,ml
 strip of 10 Capsule DR,10,capsule
 vial of 2.5 ml Injection,2.5,ml
 packet of 10 ml Eye/Ear Drops,10,ml
+strip of 15 tablet dt,15,tablet
 prefilled syringe of 1 ml Injection,1,ml
 bottle of 5 ml Eye/Ear Drops,5,ml
-strip of 15 tablet dt,15,tablet
 bottle of 30 tablet cr,30,tablet
 packet of 1 Injection,1,pack
 bottle of 100 gm Dusting Powder,100,g
@@ -176,13 +176,13 @@ tube of 10 gm Dental Gel,10,g
 packet of 3 ml Eye Drop,3,ml
 packet of 1 Inhaler,1,pack
 pack of 10 tablets,10,tablet
+strip of 15 tablet md,15,tablet
 packet of 30 ml Drop,30,ml
 packet of 5 respules,5,piece
 prefilled syringe of 0.6 ml Injection,0.6,ml
 tube of 25 gm Cream,25,g
 prefilled syringe of 0.5 ml Injection,0.5,ml
 bottle of 50 ml Shampoo,50,ml
-strip of 15 tablet md,15,tablet
 strip of 25 tablets,25,tablet
 packet of 10 ml Nasal Drops,10,ml
 bottle of 300 ml Infusion,300,ml
@@ -191,9 +191,9 @@ packet of 30 rotacaps,30,piece
 tube of 3 gm Eye Ointment,3,g
 strip of 15 soft gelatin capsules,15,capsule
 strip of 10 Chewable Tablets,10,tablet
+strip of 20 capsules,20,capsule
 packet of 200 MDI Inhaler,200,piece
 bottle of 60 ml Oral Solution,60,ml
-strip of 20 capsules,20,capsule
 strip of 3 tablet dt,3,tablet
 bottle of 200 ml Oral Gel,200,ml
 ampoule of 10 ml Injection,10,ml
@@ -205,27 +205,27 @@ bottle of 10 ml Nasal Solution,10,ml
 packet of 1 gm Sachet,1,g
 strip of 10 tablet ir,10,tablet
 bottle of 50 ml Oral Suspension,50,ml
-strip of 4 tablet dt,4,tablet
 strip of 10 Effervescent Tablet,10,tablet
 packet of 5 injections,5,piece
 packet of 30 capsules,30,capsule
+strip of 4 tablet dt,4,tablet
 strip of 1 Chewable Tablet,1,tablet
 bottle of 28 tablets,28,tablet
 vial of 0.6 ml Injection,0.6,ml
 strip of 100 tablets,100,tablet
 tube of 25 gm Ointment,25,g
-strip of 6 tablet er,6,tablet
 strip of 3 capsules,3,capsule
+strip of 15 tablet cr,15,tablet
 strip of 12 tablets,12,tablet
 packet of 5 ml Drop,5,ml
 vial of 0.4 ml Injection,0.4,ml
 cartridge of 3 ml Injection,3,ml
+strip of 6 tablet er,6,tablet
 bottle of 25 ml Lotion,25,ml
 packet of 10 ml Nasal Spray,10,ml
 tube of 60 gm Cream,60,g
 bottle of 150 ml Mouth Wash,150,ml
 bottle of 5 capsules,5,capsule
-strip of 15 tablet cr,15,tablet
 bottle of 10 ml Lotion,10,ml
 strip of 10 capsule cr,10,capsule
 strip of 6 tablet vt,6,tablet
@@ -253,11 +253,11 @@ bottle of 30 transcaps,30,piece
 bottle of 10 capsules,10,capsule
 box of 120 MDI Inhaler,120,piece
 bottle of 20 tablets,20,tablet
-strip of 6 tablet sr,6,tablet
 bottle of 50 ml Solution,50,ml
 strip of 7 tablet er,7,tablet
 bottle of 450 ml Oral Solution,450,ml
 sachet of 1 gm Granules,1,g
+strip of 6 tablet sr,6,tablet
 packet of 30 ml Oral Drops,30,ml
 vial of 10 injections,10,piece
 tube of 15 gm Dental Gel,15,g
@@ -271,18 +271,17 @@ bottle of 15 ml Mouth Paint,15,ml
 bottle of 120 MDI Nasal Spray,120,piece
 vial of 10 ml Solution for Injection,10,ml
 strip of 10 capsule mr,10,capsule
-strip of 7 tablet sr,7,tablet
 tube of 30 gm Vaginal gel,30,g
 tube of 30 gm Vaginal Cream,30,g
 sachet of 8 gm Powder,8,g
 tube of 5 gm Eye Gel,5,g
 box of 2 ml Injection,2,ml
 strip of 1 Disintegrating Strip,1,pack
-strip of 1 Tablet DT,1,tablet
 cartridge of 3 ml Solution for Injection,3,ml
 bottle of 15 ml Drop,15,ml
 bottle of 6 gm Nasal Spray,6,g
 packet of 2.5 ml Eye Drop,2.5,ml
+strip of 7 tablet sr,7,tablet
 box of 5 respules,5,piece
 vial of 16.7 ml Injection,16.7,ml
 bottle of 150 ml Oral Solution,150,ml
@@ -295,6 +294,7 @@ strip of 30 respicaps,30,capsule
 strip of 3 Vaginal Suppository,3,piece
 strip of 1 Vaginal Capsule,1,pack
 tube of 5 gm Ophthalmic Gel,5,g
+strip of 15 tablet mr,15,tablet
 pre-filled pen of 3 ml Solution for Injection,3,ml
 vial of 16 ml Injection,16,ml
 vial of 6 ml Injection,6,ml
@@ -306,9 +306,9 @@ vial of 1 gm Injection,1,g
 box of 90 gm Granules,90,g
 packet of 50 gm Soap,50,g
 bottle of 2.5 ml Eye Drop,2.5,ml
-strip of 15 tablet mr,15,tablet
 strip of 14 Tablet pr,14,tablet
 packet of 100 gm Soap,100,g
+strip of 1 Tablet DT,1,tablet
 strip of 20 tablet er,20,tablet
 strip of 10 Sublingual tablet,10,tablet
 bottle of 28 capsules,28,capsule
@@ -412,6 +412,7 @@ packet of 0.6 ml Prefilled Syringe,0.6,ml
 strip of 5 tablet cr,5,tablet
 strip of 5 suppositories,5,piece
 bottle of 30 ml Redimix Suspension,30,ml
+strip of 9 tablets,9,tablet
 prefilled syringe of 0.3 ml Injection,0.3,ml
 pump bottle of 70 MDI Nasal Spray,70,piece
 packet of 3 kit,3,piece
@@ -444,7 +445,6 @@ bottle of 5 ml Solution,5,ml
 bottle of 50 ml Solution for Infusion,50,ml
 strip of 14 tablet er,14,tablet
 pack of 10 capsules,10,capsule
-strip of 9 tablets,9,tablet
 packet of 30 tablets,30,tablet
 packet of 1 Powder for Injection,1,pack
 bottle of 50 ml Oral Solution,50,ml
@@ -468,6 +468,7 @@ strip of 15 Chewable Tablets,15,tablet
 packet of 15 ml Eye Drop,15,ml
 strip of 10 tablet vt,10,tablet
 vial of 1 Solution for Infusion,1,pack
+strip of 18 tablets,18,tablet
 box of 10 gm Powder,10,g
 tube of 250 gm Ointment,250,g
 vial of 300 ml Injection,300,ml
@@ -500,6 +501,7 @@ packet of 17 gm Inhaler,17,g
 strip of 10 tabcaps,10,tablet
 strip of 5 respules,5,piece
 packet of 2 transdermal patches,2,piece
+strip of 12 capsules,12,capsule
 pre-filled pen of 3 ml Injection,3,ml
 packet of 10 tablets,10,tablet
 tube of 125 gm Ointment,125,g
@@ -516,7 +518,6 @@ packet of 6 pessaries,6,piece
 bottle of 15 ml Mouth Wash,15,ml
 strip of 5 tablet er,5,tablet
 box of 75 gm Dusting Powder,75,g
-strip of 18 tablets,18,tablet
 sachet of 15 gm Powder,15,g
 packet of 120 MDI Nasal Spray,120,piece
 strip of 34 tablets,34,tablet
@@ -555,7 +556,6 @@ bottle of 450 ml Oral Suspension,450,ml
 bottle of 15 ml Redimix Suspension,15,ml
 bottle of 180 ml Syrup,180,ml
 bottle of 175 ml Suspension,175,ml
-strip of 12 capsules,12,capsule
 box of 10 bottles,10,piece
 bottle of 150 ml Gargle,150,ml
 packet of 6 ml Nasal Spray,6,ml
@@ -1390,6 +1390,7 @@ bottle of 25 ml Nasal Spray,25,ml
 packet of 1 Vaginal Capsule,1,pack
 strip of 14 soflets,14,piece
 pump bottle of 9.8 gm Nasal Spray,9.8,g
+strip of 2 Tablet,2,tablet
 sachet of 3 gm Powder,3,g
 bottle of 60 ml Nasal Solution,60,ml
 prefilled syringe of 0.4 ml Solution for Injection,0.4,ml
@@ -1876,10 +1877,12 @@ vial of 3 ml Powder for Eye Drop,3,ml
 strip of 15 rotacaps,15,piece
 strip of 7 Tablet pr,7,tablet
 prefilled syringe of 1 Suspension for Injection,1,pack
+strip of 10 Tablet DT,10,tablet
 sachet of 1.66 gm Grains,1.66,g
 bottle of 112 ml Syrup,112,ml
 sachet of 3.33 gm Grains,3.33,g
 vial of 10 ml Tablet,10,ml
+strip of 4 Tablet DT,4,tablet
 packet of 12 disintegrating strips,12,piece
 bottle of 75 gm Spray,75,g
 bottle of 5 ml Solution for Infusion,5,ml

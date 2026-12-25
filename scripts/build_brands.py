@@ -1,5 +1,7 @@
 """Clean the brand dataset and group brands by formula, form and release type.
 
+Prices and full compositions in scripts/updates/ replace the ones in the dataset.
+
 Usage: python3 scripts/build_brands.py <updated_indian_medicine_data.csv> scripts/jan-aushadhi.txt data
 """
 import csv,sys,re,collections as C,statistics as S,os
@@ -55,6 +57,9 @@ def pack(p,f):
     if u in('ml','gm') and q>0: return q,'g' if u=='gm' else 'ml'
     return max(q,1),'pack' if q<=1 else 'piece'
 rows=[];sfx=C.Counter();se=C.defaultdict(C.Counter);t=C.Counter()
+here=os.path.join(os.path.dirname(os.path.abspath(__file__)),'updates')
+load=lambda f:list(csv.DictReader(open(os.path.join(here,f),encoding='utf-8')))
+newp={x['id']:x for x in load('prices.csv')};newc={x['id']:x for x in load('compositions.csv')};srcs=load('price-sources.csv');sid={x['key']:i for i,x in enumerate(srcs)}
 for x in r:
     p=float(x['price']); 
     if p<=0: t['noprice']+=1; continue
@@ -63,10 +68,15 @@ for x in r:
     if full.count(' + ')+1>2 and full: cs=[comp(c) for c in full.split(' + ')]
     else:
         cs=[comp(c) for c in(c1,c2) if c.strip()]; more=c2.endswith(' ') and c2.strip()!='' and not(full and full.count(' + ')==1)
+    if x['id'] in newc: cs=[comp(c) for c in newc[x['id']]['formula'].split(' + ')]; more=False; t['composition filled']+=1
     if len(set(a for a,_ in cs))<len(cs): cs=list(dict.fromkeys(cs))
-    cs.sort(); pk=re.sub(r'\s+',' ',x['pack_size_label']).strip(); f=form(pk,n); q,u=pack(pk,f)
+    cs.sort(); pk=re.sub(r'\s+',' ',x['pack_size_label']).strip(); src=''
+    if x['id'] in newp:
+        u=newp[x['id']]; p=float(u['price']); src=sid[u['source']]; t['newer price']+=1
+        if u['new_pack_quantity']: pk=re.sub(r'of [\d.]+','of '+u['new_pack_quantity'],pk,count=1)
+    f=form(pk,n); q,u=pack(pk,f)
     key=(' + '.join(f'{a} ({b})' for a,b in cs)+(' + ?' if more else ''),f,rel(pk,n,f))
-    rows.append([key,n,p,x['manufacturer_name'].strip(),pk,q,u,x['Is_discontinued']=='TRUE',''])
+    rows.append([key,n,p,x['manufacturer_name'].strip(),pk,q,u,x['Is_discontinued']=='TRUE',src])
     if x['side_effects']: se[' + '.join(a for a,_ in cs)][x['side_effects']]+=1
     t['more']+=more
 keys=C.Counter(a[0] for a in rows)
@@ -77,7 +87,7 @@ for l in open(ja):
     cs=sorted(comp(c) for c in cs.split(' + ')); key=(' + '.join(f'{a} ({b})' for a,b in cs),f,rl)
     alt=[k for k in keys if k[0]==key[0]]
     if key not in keys: print('JA no exact match',gen,key,[(k[1:],keys[k]) for k in alt])
-    rows.append([key,f'Jan Aushadhi {gen}',float(p),'Jan Aushadhi (PMBI, government)',f'pack of {q} {f.lower()}s',float(q),f.lower(),False,'ja'])
+    rows.append([key,f'Jan Aushadhi {gen}',float(p),'Jan Aushadhi (PMBI, government)',f'pack of {q} {f.lower()}s',float(q),f.lower(),False,sid['JA']])
 print(t,len(rows))
 g=C.defaultdict(list)
 for a in rows:g[a[0]].append(a)
@@ -94,10 +104,11 @@ gi={k:i for i,k in enumerate(order)}
 w('formulas.csv',['formula','form','release'],order)
 def rr(ks):
     for k in ks:
-        for a in sorted(g[k],key=lambda a:a[1].lower()): yield [a[1],num(a[2]),co[a[3]],pk[(a[4],num(a[5]),a[6])],gi[k],1 if a[7] else '']
+        for a in sorted(g[k],key=lambda a:a[1].lower()): yield [a[1],num(a[2]),co[a[3]],pk[(a[4],num(a[5]),a[6])],gi[k],1 if a[7] else '',a[8]]
 big=[k for k in order if len(g[k])>=40]
-w('brands-common.csv',['name','price','company','pack','formula','discontinued'],rr(big))
-w('brands-more.csv',['name','price','company','pack','formula','discontinued'],rr(order[len(big):]))
+w('brands-common.csv',['name','price','company','pack','formula','discontinued','price_source'],rr(big))
+w('brands-more.csv',['name','price','company','pack','formula','discontinued','price_source'],rr(order[len(big):]))
+w('price-sources.csv',['title','date','url'],([x['title'],x['date'],x['url']] for x in srcs))
 w('side-effects.csv',['ingredients','effects'],((k,v.most_common(1)[0][0]) for k,v in se.items()))
 for k in order[:25]:
     v=[a[2]/a[5] for a in g[k]];print(len(v),k,round(min(v),2),round(S.median(v),2),round(max(v),2))

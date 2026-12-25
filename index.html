@@ -39,6 +39,7 @@ svg{display:block;width:100%}svg text{font-family:inherit;fill:var(--ink)}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th{text-align:start;font-weight:500;color:var(--mut);font-size:15px}th,td{padding:9px 10px 9px 0;border-bottom:1px solid var(--line);vertical-align:middle}.r{text-align:end}
 td:first-child{font-weight:700}td small{display:block;font-weight:500;color:var(--warn);font-size:14px}td button{min-height:44px;font-size:15px;padding:4px 10px}
 .gov td{background:var(--soft)}
+td .dt{display:block;font-size:13px;color:var(--mut);white-space:nowrap}
 [hidden]{display:none!important}
 progress{width:100%;height:12px;accent-color:var(--a)}
 @media(max-width:760px){.pick,#verdict{grid-template-columns:minmax(0,1fr)}#swap{justify-self:center}}
@@ -63,13 +64,13 @@ progress{width:100%;height:12px;accent-color:var(--a)}
 <section class="soft"><h2>Explore related formulas</h2><p class="mut">Ingredients of the prescribed medicine, and the other common formulas that use them. Select a formula to see its brands above.</p><svg id="net" role="img" aria-label="Network of related formulas"></svg></section>
 <section id="ses"><h2>Common side effects</h2><p id="se"></p></section>
 </main>
-<footer class="mut"><p>Prices are from an <a href="https://github.com/junioralive/Indian-Medicine-Dataset">open dataset of 253,973 Indian brands</a> and are a few years old, so many have changed. Use the price printed on your pack. Jan Aushadhi prices are from <a href="https://sarkariyojana.com/jan-aushadhi-products-medicines-list-with-price-drug-code/">a list dated August 2026</a>, for 65 common formulas.</p><p>This compares what is printed on packs. It does not tell you how much to take: follow the prescription, and ask your doctor or pharmacist before you switch.</p></footer>
+<footer class="mut"><p>Prices with a date come from the companies’ own published price lists (2,618 brands) or, for 65 common formulas, <a href="https://sarkariyojana.com/jan-aushadhi-products-medicines-list-with-price-drug-code/">a Jan Aushadhi list</a>. All other prices are from an <a href="https://github.com/junioralive/Indian-Medicine-Dataset">open dataset of 253,973 Indian brands</a> and are a few years old. Use the price printed on your pack.</p><p>This compares what is printed on packs. It does not tell you how much to take: follow the prescription, and ask your doctor or pharmacist before you switch.</p></footer>
 <div id="tip" hidden></div>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const rs=(v,d)=>'₹'+v.toLocaleString('en-IN',{minimumFractionDigits:d??2,maximumFractionDigits:d??2});
-const rows=[],by=[];let F=[],P=[],Co=[],Ing=new Map,SE=new Map,ready=false;
+const rows=[],by=[];let F=[],P=[],Src=[],Co=[],Ing=new Map,SE=new Map,ready=false;
 const st={a:null,b:null,pa:'',pb:'',f:null,n:25};
 function csv(t){return t.split('\n').slice(1).filter(Boolean).map(l=>{
   if(!l.includes('"'))return l.split(',');
@@ -80,13 +81,14 @@ async function get(f,size){const r=await fetch('data/'+f);if(!r.ok)throw Error(f
   for(;;){const{done,value}=await rd.read();if(done)break;n+=value.length;s+=d.decode(value,{stream:true});got[f]=n;const t=Object.values(got).reduce((a,b)=>a+b,0);if(!ready){$('bar').value=Math.min(1,t/8.2e6);$('loadt').textContent=`Loading medicines, ${(t/1e6).toFixed(1)} MB received`}}
   return csv(s+d.decode())}
 const sq=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
-function add(list){for(const r of list){const m={i:rows.length,n:r[0],k:sq(r[0]),p:+r[1],c:+r[2],q:+r[3],f:+r[4],x:!!r[5]};m.u=m.p/P[m.q].q;rows.push(m);(by[m.f]??=[]).push(m)}}
+function add(list){for(const r of list){const m={i:rows.length,n:r[0],k:sq(r[0]),p:+r[1],c:+r[2],q:+r[3],f:+r[4],x:!!r[5],s:r[6]===''||r[6]===undefined?null:+r[6]};m.u=m.p/P[m.q].q;rows.push(m);(by[m.f]??=[]).push(m)}}
 const parts=f=>F[f].parts;
 function mkF(r){const t=r[0],open=t.endsWith(' + ?'),parts=(open?t.slice(0,-4):t).split(' + ').map(x=>{const i=x.lastIndexOf(' (');return{n:x.slice(0,i),s:x.slice(i+2,-1)}});return{t:t.replace(' + ?',' + more'),open,parts,form:r[1],rel:r[2],names:parts.map(p=>p.n).join(' + ')}}
 const fd=f=>(F[f].rel?F[f].rel+' ':'')+F[f].form.toLowerCase();
 const show=s=>s=='NA'?'strength not listed':s;
 const unit=m=>P[m.q].u;
 const med=l=>{const s=l.map(m=>m.u).sort((a,b)=>a-b);return s[s.length>>1]};
+const day=d=>{const[y,m,n]=d.split('-');return`${+n} ${'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[m-1]} ${y}`};
 const odd=(m,M)=>by[m.f].length>7&&(m.u<M/6||m.u>M*6);
 
 // search
@@ -126,7 +128,7 @@ const IC={ok:'<path d="M5 13l5 5L20 6"/>',no:'<path d="M5 5l14 14M19 5L5 19"/>',
 const price=s=>{const m=st[s],o=parseFloat(st['p'+s]);const own=o>0;const p=own?o:m.p;return{p,own,u:p/P[m.q].q}};
 
 function facts(s){const m=st[s],f=F[m.f];$('q'+s).value=m.n;const use=[...new Set(f.parts.map(p=>Ing.get(p.n)?.[1]).filter(Boolean))];
-  $('f'+s).innerHTML=[['Contains',f.t.replaceAll('(NA)','(strength not listed)')],['Form',fd(m.f)[0].toUpperCase()+fd(m.f).slice(1)],['Type',use.join('; ')],['Company',Co[m.c]],['Pack',P[m.q].l],['Price',rs(m.p)+(m.x?' (listed as discontinued)':'')]].filter(r=>r[1]).map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('')}
+  $('f'+s).innerHTML=[['Contains',f.t.replaceAll('(NA)','(strength not listed)')],['Form',fd(m.f)[0].toUpperCase()+fd(m.f).slice(1)],['Type',use.join('; ')],['Company',Co[m.c]],['Pack',P[m.q].l],['Price',rs(m.p)+(m.x?' (listed as discontinued)':'')]].filter(r=>r[1]).map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('')+`<dt>Price date</dt><dd>${m.s==null?'Not known, a few years old':`${Src[m.s].d}, <a href="${esc(Src[m.s].u)}">${esc(Src[m.s].t)}</a>`}</dd>`}
 function render(keep){const{a,b}=st;if(!a||!b)return;facts('a');facts('b');if(!keep){$('pa').value=st.pa;$('pb').value=st.pb}
   const[c,t,d]=verdict(a,b);$('vt').className=c;$('vt').innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" aria-hidden="true">${IC[c]}</svg><span>${t}</span>`;$('vd').textContent=d;
   const care=[...new Set([...parts(a.f),...parts(b.f)].map(p=>p.n).filter(n=>Ing.get(n)?.[2]))];$('vc').hidden=!care.length;$('vc').textContent=care.length?`${care.join(' and ')}: small changes between brands can matter for this medicine. Do not switch brands without asking your doctor, even when the composition is the same.`:'';
@@ -137,6 +139,7 @@ function render(keep){const{a,b}=st;if(!a||!b)return;facts('a');facts('b');if(!k
     if(r>=1.5)z=up?`The one you were given costs ${r.toFixed(1)} times as much`:`The prescribed one costs ${r.toFixed(1)} times as much`;
     if(r>=1.05)z+=`: ${rs(df*n)} ${up?'extra':'saved'} for ${n==1?'each pack':`every ${n} ${unit(a)=='ml'||unit(a)=='g'?unit(a):unit(a)+'s'}`}.`}
   if([a,b].some(m=>!st[m==a?'pa':'pb']&&odd(m,med(by[m.f]))))z+=' One listed price looks wrong for this formula, so check the pack.';
+  if(cmp&&!x.own&&!y.own&&(a.s==null)!=(b.s==null))z+=` The price of ${(a.s==null?a:b).n} is older, so the real difference may be smaller or larger.`;
   $('diff').textContent=z;
   draw1();brands();network();
   const s=SE.get(F[a.f].names);$('ses').hidden=!s;if(s)$('se').textContent=`Listed for ${F[a.f].names}: ${s.replace(/,(?! )/g,', ').toLowerCase()}. This is not a full list.`;
@@ -178,7 +181,7 @@ function hist(l,f,M,u){const v=$('hist'),W=v.clientWidth;if(!W)return;v.hidden=l
   v.setAttribute('viewBox',`0 0 ${W} ${H}`);v.style.height=H+'px';v.innerHTML=o}
 function table(){const f=cur(),M=med(by[f]),q=sq($('flt').value),s=$('srt').value;let l=by[f].filter(m=>!q||m.k.includes(q)||sq(Co[m.c]).includes(q));
   l.sort((a,b)=>s=='n'?a.n.localeCompare(b.n):(odd(a,M)+a.x*1)-(odd(b,M)+b.x*1)||(s=='p'?a.u-b.u:b.u-a.u));
-  $('tb').innerHTML=l.slice(0,st.n).map(m=>`<tr${m.n.startsWith('Jan Aushadhi ')?' class="gov"':''}><td data-l="Medicine">${esc(m.n)}${m.x?'<small>Discontinued</small>':''}${odd(m,M)?'<small>Price may be wrong</small>':''}</td><td data-l="Company">${esc(Co[m.c])}</td><td data-l="Pack">${esc(P[m.q].l)}</td><td class="r" data-l="Pack price">${rs(m.p)}</td><td class="r" data-l="Per ${unit(m)}">${rs(m.u)}</td><td data-l="">${m==st.b?'Given':m==st.a?'Prescribed':`<button type="button" data-m="${m.i}" aria-label="Compare with ${esc(m.n)}">Compare</button>`}</td></tr>`).join('')||'<tr><td>No brand matches that filter.</td></tr>';$('more').hidden=l.length<=st.n}
+  $('tb').innerHTML=l.slice(0,st.n).map(m=>`<tr${m.n.startsWith('Jan Aushadhi ')?' class="gov"':''}><td data-l="Medicine">${esc(m.n)}${m.x?'<small>Discontinued</small>':''}${odd(m,M)?'<small>Price may be wrong</small>':''}</td><td data-l="Company">${esc(Co[m.c])}</td><td data-l="Pack">${esc(P[m.q].l)}</td><td class="r" data-l="Pack price">${rs(m.p)}<span class="dt">${m.s==null?'older price':Src[m.s].d}</span></td><td class="r" data-l="Per ${unit(m)}">${rs(m.u)}</td><td data-l="">${m==st.b?'Given':m==st.a?'Prescribed':`<button type="button" data-m="${m.i}" aria-label="Compare with ${esc(m.n)}">Compare</button>`}</td></tr>`).join('')||'<tr><td>No brand matches that filter.</td></tr>';$('more').hidden=l.length<=st.n}
 $('tb').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b){st.b=rows[+b.dataset.m];st.pb='';render();$('verdict').scrollIntoView({block:'center'})}});
 $('more').onclick=()=>{st.n+=25;table()};$('flt').oninput=()=>{st.n=25;table()};$('srt').onchange=()=>{st.n=25;table()};
 $('swap').onclick=()=>{[st.a,st.b]=[st.b,st.a];[st.pa,st.pb]=[st.pb,st.pa];st.f=null;render()};
@@ -199,8 +202,8 @@ let lastW=0;const ro=new ResizeObserver(()=>{const w=$('main').clientWidth;if(w!
 const key=m=>m&&[m.n,Co[m.c],P[m.q].l].join('|'),state=()=>({a:key(st.a),b:key(st.b),pa:st.pa,pb:st.pb});
 function save(){try{localStorage.setItem('medpair',JSON.stringify(state()))}catch{}}
 async function boot(hot){let s=hot?.a?hot:null;if(!s)try{s=JSON.parse(localStorage.getItem('medpair'))}catch{}
-  try{const[co,pk,fo,se,ig,br]=await Promise.all([get('companies.csv'),get('packs.csv'),get('formulas.csv'),get('side-effects.csv'),get('ingredients.csv'),get('brands-common.csv')]);
-    Co=co.map(r=>r[0]);P=pk.map(r=>({l:r[0],q:+r[1],u:r[2]}));F=fo.map(mkF);SE=new Map(se);Ing=new Map(ig.map(r=>[r[0],r]));add(br);
+  try{const[co,pk,fo,se,ig,br,sr]=await Promise.all([get('companies.csv'),get('packs.csv'),get('formulas.csv'),get('side-effects.csv'),get('ingredients.csv'),get('brands-common.csv'),get('price-sources.csv')]);
+    Co=co.map(r=>r[0]);P=pk.map(r=>({l:r[0],q:+r[1],u:r[2]}));F=fo.map(mkF);SE=new Map(se);Ing=new Map(ig.map(r=>[r[0],r]));Src=sr.map(r=>({t:r[0],d:day(r[1]),u:r[2]}));add(br);
     const at=k=>k&&rows.find(m=>key(m)==k),d=n=>rows.find(m=>m.n==n);
     const load=()=>{st.a=at(s?.a);st.b=at(s?.b);if(st.a&&st.b){st.pa=s.pa||'';st.pb=s.pb||'';return true}};
     let more;if(s?.a&&!load()){more=true;add(await get('brands-more.csv'));load()}
