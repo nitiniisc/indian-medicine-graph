@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Indian medicine graph</title>
+<meta name="claude:search" content="A lookup and comparison tool for Indian medicine brands. Pick the medicine that was prescribed and the one the chemist gave; it says whether ingredients, strength and form match, shows the price difference per tablet, draws a graph linking brands to ingredients, and lists every other brand of the same formula with company, pack and price. Yellow header, white panels. Also: generic substitute finder, medicine price comparison, drug network.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17120f);--ink:light-dark(#17130a,#f6efe2);--mut:light-dark(#5d5647,#b9ae9b);--line:light-dark(#dcd6c8,#40382f);--band:light-dark(#ffd21f,#3b2f00);--soft:light-dark(#fff6cf,#241d10);--a:light-dark(#2257d6,#5b8cff);--b:light-dark(#d9480f,#e8692c);--bar:light-dark(#b9b1a0,#6d6456);--ok:light-dark(#0b6b3a,#5fd08f);--no:light-dark(#b3122a,#ff8a92);--warn:light-dark(#7d4e00,#ffc44d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Mukta,"Noto Sans",system-ui,sans-serif;overflow-x:clip}
+section,header,footer{padding:28px max(5vw,16px)}section>*,header>*,footer>*{max-width:1240px;margin-inline:auto}
+header{background:var(--band);padding-block:26px 34px}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 auto 6px;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.15;margin:0 auto 6px;font-weight:800;text-wrap:balance}
+p{margin:0 auto 14px}.mut{color:var(--mut)}
+.pick{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:14px;align-items:start;margin-top:20px}
+.side{background:var(--bg);border-radius:14px;padding:16px;position:relative}
+.side label{display:flex;align-items:center;gap:8px;font-weight:700}
+.dot{width:14px;height:14px;border-radius:50%;flex:none;display:inline-block}.da{background:var(--a)}.db{background:var(--b)}
+input,button,select{font:inherit;color:inherit;font-size:17px;min-height:46px;border-radius:9px;border:1.5px solid var(--mut);background:var(--bg);padding:6px 12px}
+input{width:100%}.side input[type=search]{font-size:20px;font-weight:700;margin-top:6px}
+button{cursor:pointer;font-weight:700}button:hover{background:var(--soft)}:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+#swap{align-self:center}
+.list{position:absolute;z-index:5;left:16px;right:16px;background:var(--bg);border:1.5px solid var(--mut);border-radius:9px;max-height:330px;overflow:auto;box-shadow:0 10px 24px #0004}
+.list div{padding:9px 12px;cursor:pointer;line-height:1.3;border-bottom:1px solid var(--line)}.list div[aria-selected=true],.list div:hover{background:var(--soft)}.list small{display:block;color:var(--mut);font-size:14px}
+.facts{margin:12px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 14px;font-size:16px;line-height:1.35}.facts dt{color:var(--mut)}.facts dd{margin:0;font-weight:500}
+.own{display:flex;gap:10px;align-items:center;margin-top:12px;font-size:15px}.side .own label{font-weight:500;flex:1}.own input{width:110px}
+#verdict{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:end}
+#vt{font-size:clamp(30px,4.4vw,46px);line-height:1.05;font-weight:800;margin:0 0 8px;display:flex;gap:12px}#vt svg{flex:none;width:.95em;height:.95em}
+.ok{color:var(--ok)}.no{color:var(--no)}.warn{color:var(--warn)}
+.pb{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}.pb b{font-size:22px;font-variant-numeric:tabular-nums}.pb i{display:block;height:14px;border-radius:0 4px 4px 0;min-width:3px}
+.pb span{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+#diff{font-size:20px;font-weight:700;margin-top:10px}
+svg{display:block;width:100%}svg text{font-family:inherit;fill:var(--ink)}
+.node{cursor:pointer}.node:focus-visible{outline:none}.node:focus-visible rect,.node:focus-visible circle{stroke:var(--a);stroke-width:4}
+.soft{background:var(--soft)}
+#tip{position:fixed;z-index:9;pointer-events:none;background:var(--ink);color:var(--bg);padding:6px 10px;border-radius:7px;font-size:14px;line-height:1.3;max-width:240px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-block:14px}.tools input{flex:1 1 240px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th{text-align:start;font-weight:500;color:var(--mut);font-size:15px}th,td{padding:9px 10px 9px 0;border-bottom:1px solid var(--line);vertical-align:middle}.r{text-align:end}
+td:first-child{font-weight:700}td small{display:block;font-weight:500;color:var(--warn);font-size:14px}td button{min-height:44px;font-size:15px;padding:4px 10px}
+.gov td{background:var(--soft)}
+[hidden]{display:none!important}
+progress{width:100%;height:12px;accent-color:var(--a)}
+@media(max-width:760px){.pick,#verdict{grid-template-columns:minmax(0,1fr)}#swap{justify-self:center}}
+@media(max-width:600px){section,header,footer{padding-block:22px}table{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mut);font-weight:400}.stack td:empty{display:none}}
+</style></head><body>
+<header>
+<h1>Is it the same medicine?</h1>
+<p>Pick what the doctor prescribed and what you were given.</p>
+<div id="load" role="status"><span id="loadt">Loading medicines</span><progress id="bar" max="1" value="0"></progress></div>
+<div class="pick">
+<div class="side"><label for="qa"><i class="dot da"></i>Prescribed</label><input id="qa" type="search" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="la" placeholder="Type a brand name"><div class="list" id="la" role="listbox" hidden></div><dl class="facts" id="fa"></dl><div class="own"><label for="pa">Price printed on your pack, if different (₹)</label><input id="pa" type="number" min="0" step="0.01" inputmode="decimal"></div></div>
+<button id="swap" type="button">Swap</button>
+<div class="side"><label for="qb"><i class="dot db"></i>Given to you</label><input id="qb" type="search" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="lb" placeholder="Type a brand name"><div class="list" id="lb" role="listbox" hidden></div><dl class="facts" id="fb"></dl><div class="own"><label for="pb">Price printed on your pack, if different (₹)</label><input id="pb" type="number" min="0" step="0.01" inputmode="decimal"></div></div>
+</div></header>
+<main id="main" hidden>
+<section aria-live="polite"><div id="verdict"><div><p id="vt"></p><p id="vd"></p><p id="vc" class="warn" hidden></p></div><div><div class="pb" id="pbars"></div><p id="diff"></p></div></div></section>
+<section class="soft"><h2>What each one contains</h2><p class="mut">A solid line means the strength matches on both sides. A dashed line means it differs or is missing on one side.</p><svg id="g1" role="img" aria-label="Graph linking the two medicines to their ingredients"></svg></section>
+<section><h2 id="ht"></h2><p class="mut" id="hs"></p><svg id="hist" role="img" aria-label="Number of brands at each price"></svg>
+<div class="tools"><input id="flt" type="search" placeholder="Filter by brand or company" aria-label="Filter by brand or company"><select id="srt" aria-label="Sort"><option value="p">Cheapest first</option><option value="d">Costliest first</option><option value="n">Name A to Z</option></select></div>
+<table class="stack"><thead><tr><th>Medicine</th><th>Company</th><th>Pack</th><th class="r">Pack price</th><th class="r" id="uh">Per tablet</th><th></th></tr></thead><tbody id="tb"></tbody></table>
+<p><button id="more" type="button">Show 25 more</button></p></section>
+<section class="soft"><h2>Explore related formulas</h2><p class="mut">Ingredients of the prescribed medicine, and the other common formulas that use them. Select a formula to see its brands above.</p><svg id="net" role="img" aria-label="Network of related formulas"></svg></section>
+<section id="ses"><h2>Common side effects</h2><p id="se"></p></section>
+</main>
+<footer class="mut"><p>Prices are from an <a href="https://github.com/junioralive/Indian-Medicine-Dataset">open dataset of 253,973 Indian brands</a> and are a few years old, so many have changed. Use the price printed on your pack. Jan Aushadhi prices are from <a href="https://sarkariyojana.com/jan-aushadhi-products-medicines-list-with-price-drug-code/">a list dated August 2026</a>, for 65 common formulas.</p><p>This compares what is printed on packs. It does not tell you how much to take: follow the prescription, and ask your doctor or pharmacist before you switch.</p></footer>
+<div id="tip" hidden></div>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const rs=(v,d)=>'₹'+v.toLocaleString('en-IN',{minimumFractionDigits:d??2,maximumFractionDigits:d??2});
+const rows=[],by=[];let F=[],P=[],Co=[],Ing=new Map,SE=new Map,ready=false;
+const st={a:null,b:null,pa:'',pb:'',f:null,n:25};
+function csv(t){return t.split('\n').slice(1).filter(Boolean).map(l=>{
+  if(!l.includes('"'))return l.split(',');
+  const o=[];let c='',q=false;for(let i=0;i<l.length;i++){const h=l[i];if(q){if(h=='"'){if(l[i+1]=='"'){c+=h;i++}else q=false}else c+=h}else if(h=='"')q=true;else if(h==','){o.push(c);c=''}else c+=h}
+  o.push(c);return o})}
+const got={};
+async function get(f,size){const r=await fetch('data/'+f);if(!r.ok)throw Error(f);const rd=r.body.getReader(),d=new TextDecoder;let s='',n=0;
+  for(;;){const{done,value}=await rd.read();if(done)break;n+=value.length;s+=d.decode(value,{stream:true});got[f]=n;const t=Object.values(got).reduce((a,b)=>a+b,0);if(!ready){$('bar').value=Math.min(1,t/8.2e6);$('loadt').textContent=`Loading medicines, ${(t/1e6).toFixed(1)} MB received`}}
+  return csv(s+d.decode())}
+const sq=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
+function add(list){for(const r of list){const m={i:rows.length,n:r[0],k:sq(r[0]),p:+r[1],c:+r[2],q:+r[3],f:+r[4],x:!!r[5]};m.u=m.p/P[m.q].q;rows.push(m);(by[m.f]??=[]).push(m)}}
+const parts=f=>F[f].parts;
+function mkF(r){const t=r[0],open=t.endsWith(' + ?'),parts=(open?t.slice(0,-4):t).split(' + ').map(x=>{const i=x.lastIndexOf(' (');return{n:x.slice(0,i),s:x.slice(i+2,-1)}});return{t:t.replace(' + ?',' + more'),open,parts,form:r[1],rel:r[2],names:parts.map(p=>p.n).join(' + ')}}
+const fd=f=>(F[f].rel?F[f].rel+' ':'')+F[f].form.toLowerCase();
+const show=s=>s=='NA'?'strength not listed':s;
+const unit=m=>P[m.q].u;
+const med=l=>{const s=l.map(m=>m.u).sort((a,b)=>a-b);return s[s.length>>1]};
+const odd=(m,M)=>by[m.f].length>7&&(m.u<M/6||m.u>M*6);
+
+// search
+function lev(a,b){let p=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]!=b[j-1]));p=c}return p[b.length]}
+function find(q){const k=sq(q);if(k.length<2)return{hits:[]};const s=[];
+  for(const m of rows){const i=m.k.indexOf(k);if(i>=0)s.push([(i?1000+i:0)+m.k.length+(m.x?30:0),m])}
+  if(s.length)return{hits:s.sort((a,b)=>a[0]-b[0]).slice(0,30).map(x=>x[1])};
+  const ws=q.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean),w=ws[0]||k,seen=new Map;
+  for(const m of rows){const f=m.n.toLowerCase().split(/[^a-z0-9]+/)[0];if(f[0]!=w[0]||Math.abs(f.length-w.length)>2)continue;let d=seen.get(f);if(d===undefined)seen.set(f,d=lev(w,f));if(d<=2)s.push([d*100+m.k.length+ws.slice(1).filter(t=>!m.k.includes(t)).length*150,m])}
+  return{near:true,hits:s.sort((a,b)=>a[0]-b[0]).slice(0,12).map(x=>x[1])}}
+function combo(side){const q=$('q'+side),l=$('l'+side);let hits=[],at=0;
+  const close=()=>{l.hidden=true;q.setAttribute('aria-expanded','false');q.removeAttribute('aria-activedescendant')};
+  const draw=()=>{l.querySelectorAll('[role=option]').forEach((e,i)=>{e.setAttribute('aria-selected',i==at);if(i==at){e.scrollIntoView({block:'nearest'});q.setAttribute('aria-activedescendant',e.id)}})};
+  const run=()=>{if(!ready)return;const r=find(q.value);hits=r.hits;at=0;if(sq(q.value).length<2)return close();
+    l.innerHTML=(hits.length?(r.near?'<div><small>No exact match. Did you mean:</small></div>':''):'<div><small>Not found. Check the spelling. Many vitamins and food supplements are not in this data.</small></div>')+hits.map((m,i)=>`<div role="option" id="${side}o${i}" data-i="${i}"><b>${esc(m.n)}</b><small>${esc(F[m.f].t)}</small><small>${esc(Co[m.c])}, ${esc(P[m.q].l)}, ${rs(m.p)}${m.x?', discontinued':''}</small></div>`).join('');
+    l.hidden=false;q.setAttribute('aria-expanded','true');draw()};
+  const pick=i=>{if(!hits[i])return;st[side]=hits[i];st['p'+side]='';if(side=='a')st.f=null;close();render()};
+  q.addEventListener('input',run);q.addEventListener('focus',()=>q.select());
+  q.addEventListener('keydown',e=>{if(l.hidden)return;if(e.key=='ArrowDown'||e.key=='ArrowUp'){e.preventDefault();at=Math.max(0,Math.min(hits.length-1,at+(e.key=='ArrowDown'?1:-1)));draw()}else if(e.key=='Enter'){e.preventDefault();pick(at)}else if(e.key=='Escape')close()});
+  l.addEventListener('pointerdown',e=>e.preventDefault());l.addEventListener('click',e=>{const o=e.target.closest('[data-i]');if(o)pick(+o.dataset.i)});
+  q.addEventListener('blur',()=>{close();if(st[side])q.value=st[side].n});
+  $('p'+side).addEventListener('input',e=>{st['p'+side]=e.target.value;render(true)})}
+combo('a');combo('b');
+
+function verdict(a,b){const x=F[a.f],y=F[b.f],M=new Map(x.parts.map(p=>[p.n,p.s])),N=new Map(y.parts.map(p=>[p.n,p.s]));
+  const com=[...M.keys()].filter(k=>N.has(k)),oa=[...M.keys()].filter(k=>!N.has(k)),ob=[...N.keys()].filter(k=>!M.has(k)),ds=com.filter(k=>M.get(k)!=N.get(k)),na=com.some(k=>M.get(k)=='NA'||N.get(k)=='NA');
+  const li=l=>l.join(' and ');
+  if(!com.length){const ua=x.parts.map(p=>Ing.get(p.n)?.[1]),same=y.parts.map(p=>Ing.get(p.n)?.[1]).find(u=>u&&ua.includes(u));return['no','Different medicine',`They share no ${x.open||y.open?'listed ':''}ingredient.`+(same?` Both include a similar type of medicine (${same[0].toLowerCase()+same.slice(1)}), but one is not a copy of the other.`:'')+' Ask the doctor or pharmacist before taking it in place of the prescribed one.']}
+  if((x.open||y.open)&&(!oa.length||y.open)&&(!ob.length||x.open)){const d=ds.length?` The strength of ${li(ds)} also differs.`:'';const w=x.open&&y.open?'Both have':x.open?'The prescribed one has':'The one you were given has';return['warn','Cannot confirm it is the same',`${li(com)} ${com.length>1?'are':'is'} in both. ${w} at least one more ingredient that this data does not name.${d} Compare the full composition printed on the two packs.`]}
+  if(oa.length||ob.length)return['no','Not the same medicine',`${li(com)} ${com.length>1?'are':'is'} in both.`+(oa.length?` The one you were given does not list ${li(oa)}.`:'')+(ob.length?` It adds ${li(ob)}.`:'')+' Check with the doctor or pharmacist.'];
+  if(na)return['warn','Same ingredients, strength not listed','The ingredients match, but the strength is missing in this data. Compare the strength on the two packs.'];
+  if(ds.length)return['warn','Same ingredients, different strength',ds.map(k=>`${k}: ${M.get(k)} prescribed, ${N.get(k)} given.`).join(' ')+' The dose would change, so check before taking it.'];
+  if(x.form!=y.form||x.rel!=y.rel)return['warn','Same ingredients, different form',`Prescribed is listed as ${fd(a.f)}, given as ${fd(b.f)}. The strength matches, but the form can change how fast it works or how it is taken. Check with the pharmacist.`];
+  if(a==b)return['ok','You picked the same product twice','Choose the medicine you were given to compare.'];
+  return['ok','Yes, same medicine','Same ingredients, same strength and same form. Only the brand and company differ.']}
+const IC={ok:'<path d="M5 13l5 5L20 6"/>',no:'<path d="M5 5l14 14M19 5L5 19"/>',warn:'<path d="M12 3v12M12 20v.5"/>'};
+const price=s=>{const m=st[s],o=parseFloat(st['p'+s]);const own=o>0;const p=own?o:m.p;return{p,own,u:p/P[m.q].q}};
+
+function facts(s){const m=st[s],f=F[m.f];$('q'+s).value=m.n;const use=[...new Set(f.parts.map(p=>Ing.get(p.n)?.[1]).filter(Boolean))];
+  $('f'+s).innerHTML=[['Contains',f.t.replaceAll('(NA)','(strength not listed)')],['Form',fd(m.f)[0].toUpperCase()+fd(m.f).slice(1)],['Type',use.join('; ')],['Company',Co[m.c]],['Pack',P[m.q].l],['Price',rs(m.p)+(m.x?' (listed as discontinued)':'')]].filter(r=>r[1]).map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('')}
+function render(keep){const{a,b}=st;if(!a||!b)return;facts('a');facts('b');if(!keep){$('pa').value=st.pa;$('pb').value=st.pb}
+  const[c,t,d]=verdict(a,b);$('vt').className=c;$('vt').innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" aria-hidden="true">${IC[c]}</svg><span>${t}</span>`;$('vd').textContent=d;
+  const care=[...new Set([...parts(a.f),...parts(b.f)].map(p=>p.n).filter(n=>Ing.get(n)?.[2]))];$('vc').hidden=!care.length;$('vc').textContent=care.length?`${care.join(' and ')}: small changes between brands can matter for this medicine. Do not switch brands without asking your doctor, even when the composition is the same.`:'';
+  const x=price('a'),y=price('b'),ct=u=>u=='capsule'?'tablet':u,cmp=ct(unit(a))==ct(unit(b)),mx=Math.max(x.u,y.u);
+  $('pbars').innerHTML=[['a',a,x],['b',b,y]].map(([s,m,v])=>`<div><span>${esc(m.n)}<b>${rs(v.u)} per ${unit(m)}</b></span>${cmp?`<i class="d${s}" style="width:${v.u/mx*100}%"></i>`:''}</div>`).join('');
+  let z='';if(!cmp)z='These packs are measured differently, so the prices cannot be compared directly.';else{const r=Math.max(x.u,y.u)/Math.min(x.u,y.u),up=y.u>x.u,df=Math.abs(x.u-y.u),n=unit(a)=='pack'?1:10;
+    z=r<1.05?'Almost the same price.':`The one you were given costs ${r>=1.5?r.toFixed(1)+' times '+(up?'more':'less'):Math.round(Math.abs(y.u/x.u-1)*100)+'% '+(up?'more':'less')}`;
+    if(r>=1.5)z=up?`The one you were given costs ${r.toFixed(1)} times as much`:`The prescribed one costs ${r.toFixed(1)} times as much`;
+    if(r>=1.05)z+=`: ${rs(df*n)} ${up?'extra':'saved'} for ${n==1?'each pack':`every ${n} ${unit(a)=='ml'||unit(a)=='g'?unit(a):unit(a)+'s'}`}.`}
+  if([a,b].some(m=>!st[m==a?'pa':'pb']&&odd(m,med(by[m.f]))))z+=' One listed price looks wrong for this formula, so check the pack.';
+  $('diff').textContent=z;
+  draw1();brands();network();
+  const s=SE.get(F[a.f].names);$('ses').hidden=!s;if(s)$('se').textContent=`Listed for ${F[a.f].names}: ${s.replace(/,(?! )/g,', ').toLowerCase()}. This is not a full list.`;
+  save()}
+
+// svg helpers
+const wrap=(t,n)=>{const o=[''];for(const w of t.split(' ')){if((o.at(-1)+' '+w).trim().length>n&&o.at(-1))o.push(w);else o[o.length-1]=(o.at(-1)+' '+w).trim()}if(o.length>3){o.length=3;o[2]=o[2].slice(0,n-1)+'…'}return o.map(l=>l.length>n+3?l.slice(0,n)+'…':l)};
+const txt=(x,y,ls,sz,w,extra='')=>ls.map((l,i)=>`<text x="${x}" y="${y+(i-(ls.length-1)/2)*sz*1.2+sz*.35}" text-anchor="middle" font-size="${sz}" font-weight="${w}" ${extra}>${esc(l)}</text>`).join('');
+function draw1(){const{a,b}=st;if(!a||!b)return;const v=$('g1'),W=v.clientWidth;if(!W)return;const A=new Map(parts(a.f).map(p=>[p.n,p.s])),B=new Map(parts(b.f).map(p=>[p.n,p.s])),I=[...new Set([...A.keys(),...B.keys()])],nar=W<620;
+  if(F[a.f].open)A.set('?','?');if(F[b.f].open)B.set('?','?');if(A.has('?')||B.has('?'))I.push('?');
+  let H,pos,pa,pb,iw,mw;
+  if(nar){iw=Math.min(190,W*.5);mw=Math.min(W-8,250);H=170+I.length*96;pa=[W/2,34];pb=[W/2,H-34];}
+  else{iw=Math.min(230,W*.27);mw=Math.min(240,W*.26);H=Math.max(220,I.length*92);pa=[mw/2+2,H/2];pb=[W-mw/2-2,H/2]}
+  const ip=I.map((_,i)=>nar?[W/2,85+48+i*96]:[W/2,H/2+(i-(I.length-1)/2)*88]);
+  let e='',n='';
+  I.forEach((k,i)=>{const[x,y]=ip[i],sm=A.has(k)&&B.has(k)&&A.get(k)==B.get(k)&&k!='?'&&A.get(k)!='NA';
+    for(const[m,q,s]of[[A,pa,'a'],[B,pb,'b']]){if(!m.has(k))continue;const L=s=='a',lab=k=='?'?'not named':show(m.get(k));let d,lx,ly;
+      if(nar){const sx=L?-1:1,ex=x+sx*iw/2,bx=W/2+sx*(iw/2+Math.min(46,(W-iw)/2-8));d=`M${q[0]+sx*mw*.36} ${q[1]} C${bx} ${q[1]+(L?40:-40)} ${bx} ${y+(L?-30:30)} ${ex} ${y}`;lx=W/2+sx*(iw/2+(W-iw)/4);ly=y+22}
+      else{const x1=q[0]+(L?mw/2:-mw/2),x2=x+(L?-iw/2:iw/2),h=(x1+x2)/2;d=`M${x1} ${q[1]} C${h} ${q[1]} ${h} ${y} ${x2} ${y}`;lx=x1+(x2-x1)*.62;ly=q[1]+(y-q[1])*.72-12}
+      e+=`<path d="${d}" fill="none" stroke="var(--${s})" stroke-width="${sm?4:3}" ${sm?'':'stroke-dasharray="7 6"'}/>`;
+      n+=`<text x="${lx}" y="${ly}" text-anchor="middle" font-size="${nar?13:15}" font-weight="700" stroke="var(--soft)" stroke-width="5" paint-order="stroke">${esc(lab)}</text>`}
+    n+=`<rect x="${x-iw/2}" y="${y-29}" width="${iw}" height="58" rx="29" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/>`+txt(x,y,wrap(k=='?'?'Other ingredient':k,nar?20:24),16,700)});
+  for(const[m,q,s]of[[a,pa,'a'],[b,pb,'b']])n+=`<rect x="${q[0]-mw/2}" y="${q[1]-32}" width="${mw}" height="64" rx="10" fill="var(--bg)" stroke="var(--${s})" stroke-width="4"/>`+txt(q[0],q[1],wrap(m.n,nar?26:22),16,700);
+  v.setAttribute('viewBox',`0 0 ${W} ${H}`);v.style.height=H+'px';v.innerHTML=e+n}
+
+const tip=$('tip');function hover(svg){svg.addEventListener('pointermove',e=>{const t=e.target.closest('[data-t]');tip.hidden=!t;if(t){tip.textContent=t.dataset.t;tip.style.left=Math.min(innerWidth-tip.offsetWidth-8,e.clientX+12)+'px';tip.style.top=e.clientY+14+'px'}});svg.addEventListener('pointerleave',()=>tip.hidden=true)}
+hover($('hist'));hover($('net'));
+const cur=()=>st.f??st.a.f;
+function brands(){const f=cur(),l=by[f]||[],M=med(l),u=unit(l[0]),ok=l.filter(m=>!odd(m,M)&&!m.x&&unit(m)==u),lo=ok.reduce((p,m)=>m.u<p.u?m:p,ok[0]||l[0]);
+  $('ht').textContent=`${l.length.toLocaleString('en-IN')} ${l.length==1?'brand':'brands'} of ${F[f].t.replaceAll('(NA)','')} ${fd(f)}`;
+  $('hs').textContent=(F[f].open?'These contain at least one more ingredient that this data does not name, so they may not all be the same. ':'')+`Middle price ${rs(M)} per ${u}. Cheapest listed: ${lo.n} by ${Co[lo.c]}, ${rs(lo.u)}.`+(l.some(m=>odd(m,M))?' Prices far from the rest are marked, as they are probably data errors.':'');
+  $('uh').textContent='Per '+u;hist(ok,f,M,u);table()}
+function hist(l,f,M,u){const v=$('hist'),W=v.clientWidth;if(!W)return;v.hidden=l.length<8;if(v.hidden)return;const s=l.map(m=>m.u).sort((a,b)=>a-b),hi=Math.max(s[Math.floor(s.length*.98)],...['a','b'].filter(k=>st[k].f==f&&unit(st[k])==u).map(k=>price(k).u))*1.04,n=W<600?20:36,b=Array(n).fill(0);l.forEach(m=>{const i=Math.floor(m.u/hi*n);if(i<n)b[i]++});
+  const mk=[];for(const k of['a','b'])if(st[k].f==f&&unit(st[k])==u)mk.push([k=='a'?'Prescribed':'Given',price(k).u,`var(--${k})`]);const g=by[f].find(m=>m.n.startsWith('Jan Aushadhi '));if(g&&g!=st.a&&g!=st.b)mk.push(['Jan Aushadhi',g.u,'var(--ink)']);
+  const top=mk.length*24+8,h=120,H=top+h+28,mx=Math.max(...b),bw=W/n;let o='';
+  b.forEach((c,i)=>{const y=c/mx*h;o+=`<rect x="${i*bw}" y="${top}" width="${bw}" height="${h}" fill="transparent" data-t="${c} brands at ${rs(i*hi/n)} to ${rs((i+1)*hi/n)}"/>`;if(c)o+=`<rect x="${i*bw+1}" y="${top+h-Math.max(2,y)}" width="${bw-2}" height="${Math.max(2,y)}" rx="${Math.min(3,y/2)}" fill="var(--bar)" pointer-events="none"/>`});
+  mk.forEach(([t,p,c],i)=>{const x=Math.max(2,Math.min(W-2,p/hi*W)),y=i*24+16,r=x>W*.6;o+=`<path d="M${x} ${y-4}V${top+h}" stroke="${c}" stroke-width="2.5"/><circle cx="${x}" cy="${y-5}" r="5" fill="${c}"/><text x="${x+(r?-10:10)}" y="${y}" font-size="15" font-weight="700" text-anchor="${r?'end':'start'}" stroke="var(--bg)" stroke-width="4" paint-order="stroke">${t} ${rs(p)}</text>`});
+  o+=`<path d="M0 ${top+h}H${W}" stroke="var(--mut)"/>`;const tk=W<600?3:5;for(let i=0;i<=tk;i++)o+=`<text x="${W*i/tk}" y="${H-6}" font-size="14" style="fill:var(--mut)" text-anchor="${i?i==tk?'end':'middle':'start'}">${rs(hi*i/tk,hi<20?1:0)}</text>`;
+  v.setAttribute('viewBox',`0 0 ${W} ${H}`);v.style.height=H+'px';v.innerHTML=o}
+function table(){const f=cur(),M=med(by[f]),q=sq($('flt').value),s=$('srt').value;let l=by[f].filter(m=>!q||m.k.includes(q)||sq(Co[m.c]).includes(q));
+  l.sort((a,b)=>s=='n'?a.n.localeCompare(b.n):(odd(a,M)+a.x*1)-(odd(b,M)+b.x*1)||(s=='p'?a.u-b.u:b.u-a.u));
+  $('tb').innerHTML=l.slice(0,st.n).map(m=>`<tr${m.n.startsWith('Jan Aushadhi ')?' class="gov"':''}><td data-l="Medicine">${esc(m.n)}${m.x?'<small>Discontinued</small>':''}${odd(m,M)?'<small>Price may be wrong</small>':''}</td><td data-l="Company">${esc(Co[m.c])}</td><td data-l="Pack">${esc(P[m.q].l)}</td><td class="r" data-l="Pack price">${rs(m.p)}</td><td class="r" data-l="Per ${unit(m)}">${rs(m.u)}</td><td data-l="">${m==st.b?'Given':m==st.a?'Prescribed':`<button type="button" data-m="${m.i}" aria-label="Compare with ${esc(m.n)}">Compare</button>`}</td></tr>`).join('')||'<tr><td>No brand matches that filter.</td></tr>';$('more').hidden=l.length<=st.n}
+$('tb').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b){st.b=rows[+b.dataset.m];st.pb='';render();$('verdict').scrollIntoView({block:'center'})}});
+$('more').onclick=()=>{st.n+=25;table()};$('flt').oninput=()=>{st.n=25;table()};$('srt').onchange=()=>{st.n=25;table()};
+$('swap').onclick=()=>{[st.a,st.b]=[st.b,st.a];[st.pa,st.pb]=[st.pb,st.pa];st.f=null;render()};
+
+function network(){const v=$('net'),W=v.clientWidth;if(!W||!st.a)return;const f0=st.a.f,ps=parts(f0).slice(0,4),nar=W<620,used=new Set([f0]);let o='',e='',y=10;const lw=nar?W*.3:Math.min(220,W*.24),per=nar?5:6;
+  const cx=lw/2+2;ps.forEach(p=>{const L=[];for(let i=0;i<F.length&&L.length<per;i++)if(!used.has(i)&&by[i]&&!F[i].open&&F[i].parts.some(q=>q.n==p.n)){used.add(i);L.push(i)}
+    const rh=nar?58:46,h=Math.max(1,L.length)*rh,my=y+h/2,x0=nar?W*.42:W*.42;
+    L.forEach((i,j)=>{const yy=y+j*rh+rh/2,r=5+Math.sqrt(by[i].length)/(nar?5:3.4),nm=F[i].t+', '+fd(i),ls=wrap(nm,Math.floor((W-x0-30)/8.2));
+      e+=`<path d="M${cx+lw/2} ${my} C${(cx+lw/2+x0)/2} ${my} ${(cx+lw/2+x0)/2} ${yy} ${x0} ${yy}" fill="none" stroke="var(--bar)" stroke-width="2"/>`;
+      o+=`<g class="node" tabindex="0" role="button" aria-label="${esc(nm)}" data-f="${i}" data-t="${by[i].length} brands, middle price ${rs(med(by[i]))} per ${unit(by[i][0])}"><rect x="${x0-18}" y="${yy-rh/2}" width="${W-x0+18}" height="${rh}" fill="transparent"/><circle cx="${x0}" cy="${yy}" r="${r}" fill="var(--${st.b.f==i?'b':'mut'})" stroke="var(--soft)" stroke-width="2"/>${ls.slice(0,3).map((t,k)=>`<text x="${x0+24}" y="${yy+(k-(Math.min(3,ls.length)-1)/2)*17+5}" font-size="${nar?14:16}" ${cur()==i?'font-weight="800"':''}>${esc(t)}</text>`).join('')}</g>`});
+    o+=`<rect x="2" y="${my-29}" width="${lw}" height="58" rx="29" fill="var(--bg)" stroke="var(--a)" stroke-width="3"/>`+txt(cx,my,wrap(p.n,nar?11:20),nar?14:16,700);y+=h+18});
+  v.setAttribute('viewBox',`0 0 ${W} ${y}`);v.style.height=y+'px';v.innerHTML=e+o}
+const go=e=>{const n=e.target.closest('[data-f]');if(!n||e.type=='keydown'&&e.key!='Enter'&&e.key!=' ')return;e.preventDefault();st.f=+n.dataset.f;st.n=25;$('flt').value='';tip.hidden=true;brands();network();$('ht').scrollIntoView({block:'start'})};
+$('net').addEventListener('click',go);$('net').addEventListener('keydown',go);
+let lastW=0;const ro=new ResizeObserver(()=>{const w=$('main').clientWidth;if(w!=lastW&&st.a&&st.b){lastW=w;draw1();brands();network()}});ro.observe($('main'));
+
+// remember the pair
+const key=m=>m&&[m.n,Co[m.c],P[m.q].l].join('|'),state=()=>({a:key(st.a),b:key(st.b),pa:st.pa,pb:st.pb});
+function save(){try{localStorage.setItem('medpair',JSON.stringify(state()))}catch{}}
+async function boot(hot){let s=hot?.a?hot:null;if(!s)try{s=JSON.parse(localStorage.getItem('medpair'))}catch{}
+  try{const[co,pk,fo,se,ig,br]=await Promise.all([get('companies.csv'),get('packs.csv'),get('formulas.csv'),get('side-effects.csv'),get('ingredients.csv'),get('brands-common.csv')]);
+    Co=co.map(r=>r[0]);P=pk.map(r=>({l:r[0],q:+r[1],u:r[2]}));F=fo.map(mkF);SE=new Map(se);Ing=new Map(ig.map(r=>[r[0],r]));add(br);
+    const at=k=>k&&rows.find(m=>key(m)==k),d=n=>rows.find(m=>m.n==n);
+    const load=()=>{st.a=at(s?.a);st.b=at(s?.b);if(st.a&&st.b){st.pa=s.pa||'';st.pb=s.pb||'';return true}};
+    let more;if(s?.a&&!load()){more=true;add(await get('brands-more.csv'));load()}
+    if(!st.a||!st.b){st.a=d('Augmentin 625 Duo Tablet');st.b=d('Moxikind-CV 625 Tablet')}
+    ready=true;$('load').hidden=true;$('main').hidden=false;render();window.claude?.hot?.snapshot?.(state);
+    if(!more){add(await get('brands-more.csv'));network()}
+  }catch(e){console.error(e);if(!ready){$('loadt').textContent='The medicine list did not load. Check your connection and reload the page.';$('bar').hidden=true}}}
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
+}
+</script></body></html>

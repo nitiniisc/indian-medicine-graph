@@ -1,0 +1,65 @@
+1|Aceclofenac 100mg + Paracetamol 325mg|Aceclofenac (100mg) + Paracetamol (325mg)|Tablet||10|10.32
+21|Diclofenac 50mg + Paracetamol 325mg|Diclofenac (50mg) + Paracetamol (325mg)|Tablet||10|10.21
+14|Ibuprofen 400mg + Paracetamol 325mg|Ibuprofen (400mg) + Paracetamol (325mg)|Tablet||10|8.25
+18|Azithromycin 250mg|Azithromycin (250mg)|Tablet||6|42.19
+19|Nimesulide 100mg + Paracetamol 325mg|Nimesulide (100mg) + Paracetamol (325mg)|Tablet||10|11.34
+23|Paracetamol 500mg|Paracetamol (500mg)|Tablet||10|6.56
+34|Metformin PR 500mg + Glimepiride 2mg|Metformin (500mg) + Glimepiride (2mg)|Tablet|slow-release|15|27.23
+39|Amoxycillin 500mg + Clavulanate 125mg|Amoxycillin (500mg) + Clavulanic Acid (125mg)|Tablet||6|57.85
+44|Amoxycillin 250mg|Amoxycillin (250mg)|Capsule||10|13.13
+45|Amoxycillin 500mg|Amoxycillin (500mg)|Capsule||10|36.09
+54|Cefixime 100mg|Cefixime (100mg)|Tablet||10|28.88
+55|Cefixime 200mg|Cefixime (200mg)|Tablet||10|52.55
+72|Azithromycin 500mg|Azithromycin (500mg)|Tablet||3|39.38
+137|Glimepiride 1mg|Glimepiride (1mg)|Tablet||10|4.54
+138|Glimepiride 2mg|Glimepiride (2mg)|Tablet||10|5.68
+144|Metformin SR 1000mg|Metformin (1000mg)|Tablet|slow-release|10|13.62
+145|Metformin 500mg|Metformin (500mg)|Tablet||10|6.81
+240|Cetirizine 10mg|Cetirizine (10mg)|Tablet||10|5.68
+248|Levocetirizine 5mg|Levocetirizine (5mg)|Tablet||10|7.94
+250|Montelukast 5mg|Montelukast (5mg)|Tablet||10|14.06
+251|Montelukast 10mg|Montelukast (10mg)|Tablet||10|20.42
+252|Montelukast 10mg + Levocetirizine 5mg|Montelukast (10mg) + Levocetirizine (5mg)|Tablet||10|20.63
+263|Amlodipine 5mg + Atenolol 50mg|Amlodipine (5mg) + Atenolol (50mg)|Tablet||10|7.22
+264|Amlodipine 5mg|Amlodipine (5mg)|Tablet||10|5.68
+266|Atorvastatin 10mg|Atorvastatin (10mg)|Tablet||10|9.08
+267|Atorvastatin 20mg|Atorvastatin (20mg)|Tablet||10|12.47
+269|Clopidogrel 75mg|Clopidogrel (75mg)|Tablet||10|19.28
+270|Clopidogrel 75mg + Aspirin 75mg|Clopidogrel (75mg) + Aspirin (75mg)|Tablet||10|21.66
+287|Losartan 50mg + Hydrochlorothiazide 12.5mg|Losartan (50mg) + Hydrochlorothiazide (12.5mg)|Tablet||10|13.62
+288|Losartan 25mg|Losartan (25mg)|Tablet||10|7.94
+289|Losartan 50mg|Losartan (50mg)|Tablet||10|12.47
+298|Telmisartan 40mg + Hydrochlorothiazide 12.5mg|Telmisartan (40mg) + Hydrochlorothiazide (12.5mg)|Tablet||10|17.53
+299|Telmisartan 20mg|Telmisartan (20mg)|Tablet||10|11.34
+300|Telmisartan 40mg|Telmisartan (40mg)|Tablet||10|12.38
+372|Metformin PR 500mg|Metformin (500mg)|Tablet|slow-release|10|10.79
+381|Cefixime 200mg + Ofloxacin 200mg|Cefixime (200mg) + Ofloxacin (200mg)|Tablet||10|52.18
+401|Amoxycillin 250mg + Clavulanate 125mg|Amoxycillin (250mg) + Clavulanic Acid (125mg)|Tablet||6|45.39
+417|Telmisartan 40mg + Amlodipine 5mg|Telmisartan (40mg) + Amlodipine (5mg)|Tablet||15|24.96
+418|Rosuvastatin 20mg|Rosuvastatin (20mg)|Tablet||10|29.49
+420|Atorvastatin 10mg + Clopidogrel 75mg|Atorvastatin (10mg) + Clopidogrel (75mg)|Capsule||10|39.7
+436|Telmisartan 40mg + Chlorthalidone 12.5mg|Telmisartan (40mg) + Chlorthalidone (12.5mg)|Tablet||10|22.69
+441|Losartan 50mg + Amlodipine 5mg|Losartan (50mg) + Amlodipine (5mg)|Tablet||10|22.69
+456|Atorvastatin 40mg|Atorvastatin (40mg)|Tablet||10|22.69
+482|Rabeprazole 20mg + Levosulpiride SR 75mg|Rabeprazole (20mg) + Levosulpiride (75mg)|Capsule|slow-release|10|37.13
+510|Paracetamol 325mg + Tramadol 37.5mg|Paracetamol (325mg) + Tramadol (37.5mg)|Tablet||10|13.62
+511|Paracetamol 650mg|Paracetamol (650mg)|Tablet||15|15.47
+512|Aceclofenac 100mg + Paracetamol 325mg + Serratiopeptidase 15mg|Aceclofenac (100mg) + Paracetamol (325mg) + Serratiopeptidase (15mg)|Tablet||10|19.59
+747|Glimepiride 3mg|Glimepiride (3mg)|Tablet||10|6.81
+748|Glimepiride 4mg|Glimepiride (4mg)|Tablet||10|8.25
+759|Rosuvastatin 10mg|Rosuvastatin (10mg)|Tablet||15|19.28
+904|Metformin PR 500mg + Glimepiride 1mg|Metformin (500mg) + Glimepiride (1mg)|Tablet|slow-release|10|18.15
+1044|Rosuvastatin 5mg|Rosuvastatin (5mg)|Tablet||10|13.62
+1098|Metformin SR 500mg + Voglibose 0.2mg|Metformin (500mg) + Voglibose (0.2mg)|Tablet|slow-release|10|14.44
+1129|Teneligliptin 20mg + Metformin SR 500mg|Teneligliptin (20mg) + Metformin (500mg)|Tablet|slow-release|10|30.94
+1130|Teneligliptin 20mg + Metformin SR 1000mg|Teneligliptin (20mg) + Metformin (1000mg)|Tablet|slow-release|10|41.25
+1461|Vildagliptin 50mg|Vildagliptin (50mg)|Tablet||15|20.63
+1462|Vildagliptin 50mg + Metformin 500mg|Vildagliptin (50mg) + Metformin (500mg)|Tablet||15|30.94
+1463|Vildagliptin 50mg + Metformin 1000mg|Vildagliptin (50mg) + Metformin (1000mg)|Tablet||15|36.09
+1592|Dapagliflozin 10mg|Dapagliflozin (10mg)|Tablet||10|33
+682|Rabeprazole 20mg + Domperidone 10mg|Rabeprazole (20mg) + Domperidone (10mg)|Capsule||10|20.63
+206|Omeprazole 20mg + Domperidone 10mg|Omeprazole (20mg) + Domperidone (10mg)|Capsule||10|11.34
+207|Omeprazole 20mg|Omeprazole (20mg)|Capsule||10|10.21
+212|Pantoprazole 40mg|Pantoprazole (40mg)|Tablet||10|12.47
+214|Rabeprazole 20mg + Domperidone SR 30mg|Rabeprazole (20mg) + Domperidone (30mg)|Capsule|slow-release|10|18.57
+215|Rabeprazole 20mg|Rabeprazole (20mg)|Tablet||10|9.08
